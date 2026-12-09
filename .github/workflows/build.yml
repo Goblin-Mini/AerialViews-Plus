@@ -39,7 +39,7 @@ jobs:
 
       - name: Decode keystore
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode \
+          echo "${{ secrets.KINOZAL_KEYSTORE_BASE64 }}" | base64 --decode \
             > app/aerialviews-plus-release.jks
 
       - name: Build signed release APK
@@ -49,9 +49,9 @@ jobs:
             -PversionCode="$((106 + ${{ github.run_number }}))"
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/app/aerialviews-plus-release.jks
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KINOZAL_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KINOZAL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KINOZAL_KEY_PASSWORD }}
           OPEN_WEATHER: ${{ secrets.OPEN_WEATHER }}
           OPEN_WEATHER_DEBUG: ${{ secrets.OPEN_WEATHER_DEBUG }}
 
